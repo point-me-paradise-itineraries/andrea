@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!--PMTP_FRESH--><meta name="pmtp-build" content="mxf3kxir8kbrxl"><script>(function(){var V="mxf3kxir8kbrxl",N="pmtp-"+"build",last=0;var RX=new RegExp("<meta name=\""+N+"\" content=\"([^\"]+)\"");function read(r){if(!r.ok)return"";if(!r.body||!r.body.getReader||!window.TextDecoder)return r.text();var rd=r.body.getReader(),dec=new TextDecoder(),buf="";function pump(){return rd.read().then(function(x){if(x.done)return buf;buf+=dec.decode(x.value,{stream:true});if(RX.test(buf)||buf.length>65536){try{rd.cancel()}catch(e){}return buf}return pump()})}return pump()}function go(v){var q=new URLSearchParams(location.search),t=q.get("pv")===v?(+q.get("pt")||1):0;if(t>=3)return;q.set("pv",v);q.set("pt",String(t+1));location.replace(location.pathname+"?"+q.toString()+location.hash)}function check(){var n=Date.now();if(n-last<60000||!window.fetch)return;last=n;fetch(location.pathname+"?pmtpcheck="+n,{cache:"no-store"}).then(read).then(function(t){var m=RX.exec(t||"");if(m&&m[1]!==V)go(m[1])}).catch(function(){})}if(document.readyState==="complete")setTimeout(check,1500);else addEventListener("load",function(){setTimeout(check,1500)});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});})();</script><!--/PMTP_FRESH-->
+<!--PMTP_FRESH--><meta name="pmtp-build" content="mxf6pmj5q0h6cv"><script>(function(){var V="mxf6pmj5q0h6cv",N="pmtp-"+"build",last=0;var RX=new RegExp("<meta name=\""+N+"\" content=\"([^\"]+)\"");function read(r){if(!r.ok)return"";if(!r.body||!r.body.getReader||!window.TextDecoder)return r.text();var rd=r.body.getReader(),dec=new TextDecoder(),buf="";function pump(){return rd.read().then(function(x){if(x.done)return buf;buf+=dec.decode(x.value,{stream:true});if(RX.test(buf)||buf.length>65536){try{rd.cancel()}catch(e){}return buf}return pump()})}return pump()}function go(v){var q=new URLSearchParams(location.search),t=q.get("pv")===v?(+q.get("pt")||1):0;if(t>=3)return;q.set("pv",v);q.set("pt",String(t+1));location.replace(location.pathname+"?"+q.toString()+location.hash)}function check(){var n=Date.now();if(n-last<60000||!window.fetch)return;last=n;fetch(location.pathname+"?pmtpcheck="+n,{cache:"no-store"}).then(read).then(function(t){var m=RX.exec(t||"");if(m&&m[1]!==V)go(m[1])}).catch(function(){})}if(document.readyState==="complete")setTimeout(check,1500);else addEventListener("load",function(){setTimeout(check,1500)});document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")check()});})();</script><!--/PMTP_FRESH-->
 <meta name="googlebot" content="noindex, nofollow, noarchive, noimageindex">
 <meta name="bingbot" content="noindex, nofollow, noarchive, noimageindex">
 <meta charset="UTF-8">
@@ -63,23 +63,26 @@ body{
   background:rgba(255,255,255,0.99);
   backdrop-filter:blur(12px);
   -webkit-backdrop-filter:blur(12px);
-  padding:10px 18px;
+  padding:10px 18px;gap:8px;
   display:flex;align-items:center;justify-content:space-between;
   border-bottom:1px solid rgba(177,230,224,0.35);
 }
-.logo-wrap{display:flex;align-items:center;gap:10px;}
+.logo-wrap{display:flex;align-items:center;gap:10px;min-width:0;}
+.logo-wrap>div{min-width:0;}
 .logo-mark{
   width:46px;height:46px;flex-shrink:0;
   display:block;
 }
 .logo-name{
+  white-space:nowrap;
   font-family:'Cormorant Garamond',serif;
   font-size:17px;font-weight:500;color:var(--ink);
   letter-spacing:0.01em;line-height:1.15;
 }
 .logo-name em{font-style:italic;color:var(--teal-deep);}
-.logo-client{font-size:13.5px;font-weight:500;color:var(--ink-soft);letter-spacing:0.02em;margin-top:2px;}
-.topbar-trip{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--ink-soft);letter-spacing:0.02em;flex-shrink:0;}
+.logo-client{overflow-wrap:anywhere;font-size:13.5px;font-weight:500;color:var(--ink-soft);letter-spacing:0.02em;margin-top:2px;}
+.topbar-trip{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:500;color:var(--ink-soft);letter-spacing:0.02em;flex-shrink:1;min-width:0;line-height:1.3;}
+.topbar-trip span{max-width:112px;}
 .client-chip{
   font-size:12.5px;font-weight:500;color:var(--teal-deep);
   background:var(--teal-pale);border:1px solid var(--teal-light);
@@ -90,7 +93,7 @@ body{
 /* Shown when user lands on Docs/Itinerary/Guides via a Home card tap */
 .bth-bar{
   display:none;
-  position:sticky;top:67px;z-index:150;
+  position:sticky;top:var(--tbh,67px);z-index:150;
   background:var(--white);
   border-bottom:1px solid var(--rule);
   padding:8px 14px;
@@ -434,7 +437,7 @@ body{
 @media (hover:hover){ .nb:not(.on):hover svg{background:rgba(120,90,60,.05);} }
 
 /* ── SCREENS ── */
-.sc{display:none;padding-top:67px;padding-bottom:84px;}
+.sc{display:none;padding-top:var(--tbh,67px);padding-bottom:84px;}
 .sc.on{display:block;animation:fadeUp .2s ease;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
 
@@ -812,7 +815,7 @@ body{
 .strip-wrap{
   background:var(--white);
   border-bottom:1px solid var(--rule);
-  position:sticky;top:67px;z-index:100;
+  position:sticky;top:var(--tbh,67px);z-index:100;
 }
 .strip{
   display:flex;overflow-x:auto;scroll-snap-type:x mandatory;
@@ -1057,7 +1060,7 @@ body{
 .gx-toggle{
   display:flex;background:var(--white);
   border-bottom:1px solid var(--rule);
-  position:sticky;top:67px;z-index:90;
+  position:sticky;top:var(--tbh,67px);z-index:90;
   padding:8px 14px;gap:6px;
 }
 .gx-btn{
@@ -1118,7 +1121,7 @@ body{
   padding:10px 14px;
   background:var(--white);
   border-bottom:1px solid var(--rule);
-  position:fixed;top:67px;left:50%;transform:translateX(-50%);
+  position:fixed;top:var(--tbh,67px);left:50%;transform:translateX(-50%);
   width:100%;max-width:430px;z-index:200;
 }
 .gsub.on .gsub-hero{margin-top:44px;}
@@ -1521,7 +1524,7 @@ body{
 ════════════════════════════ */
 .dtabs-wrap{
   background:var(--white);border-bottom:1px solid var(--rule);
-  position:sticky;top:67px;z-index:100;
+  position:sticky;top:var(--tbh,67px);z-index:100;
   display:flex;align-items:center;
 }
 .dtabs-home{
@@ -6846,6 +6849,13 @@ calcCurrency('a');
 </script>
 <!-- Print / Save as PDF module. Absolute URL so every PUBLISHED itinerary
      (hosted elsewhere) loads the current version without being republished. -->
+<script>
+/* Everything pinned under the top bar (back-to-Home bar, day strip, guide
+   toggles, doc tabs) and every screen's top padding use --tbh. When the bar
+   grows (a long client name, the Print button) they move down with it instead
+   of hiding behind it. 8 Dec 2026: the Home button was hidden on desktop. */
+(function(){var b=document.querySelector('.topbar');if(!b)return;function f(){document.documentElement.style.setProperty('--tbh',b.offsetHeight+'px');}f();if(window.ResizeObserver)new ResizeObserver(f).observe(b);window.addEventListener('resize',f);})();
+</script>
 <script src="https://pmtp.eliteparadiseplanners.com/itinerary-print.js" defer></script>
 <style>
 .tb-print{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:7px 12px;border-radius:20px;border:1px solid rgba(46,139,139,.45);background:#fff;color:#2E8B8B;font:700 13px/1 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;cursor:pointer;flex-shrink:0}
